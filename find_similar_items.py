@@ -27,10 +27,11 @@ model = SentenceTransformer(model_name)
 
 for file_name in file_names:
 
-
+    output_similar_items = f"output/{file_name}"
+    
     print(f"{model_id}-{file_name}")
 
-    if os.path.exists(f"output/{file_name}"):
+    if os.path.exists(output_similar_items):
         print(f"Embedding already computed for {file_name}, skipping...")
         continue
 
@@ -75,5 +76,8 @@ for file_name in file_names:
             score = float(scores[j])
             results_lines.append(f"{query_title}\t{items[item_id]}\t{score:.4f}")
 
-    with open(f"output/{file_name}", "w", encoding="utf-8") as f:
+    if not os.path.exists("output"):
+        os.makedirs("output")
+
+    with open(output_similar_items, "w", encoding="utf-8") as f:
         f.write("\n".join(results_lines))
